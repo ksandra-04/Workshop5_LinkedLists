@@ -2,20 +2,14 @@
 
 namespace Workshop5_LinkedLists
 {
-    /// <summary>
-    /// Entry point. Shows a menu-driven console app that exercises every
-    /// operation required by Taller #5 – Listas Ligadas.
-    ///
-    /// Change <string> to <int> or <double> on the list declaration below
-    /// if you want to work with numbers instead of text.
-    /// </summary>
+    
     class Program
     {
         static void Main(string[] args)
         {
-            // ── Create the doubly linked list ─────────────────────────
-            // Swap <string> for <int> or <double> to use numeric data.
+
             var list = new DoublyLinkedList<string>();
+
 
             int option;
 
@@ -34,7 +28,7 @@ namespace Workshop5_LinkedLists
 
                 switch (option)
                 {
-                    // ── 1. Adicionar ──────────────────────────────────
+                    // ── 1. Adicionar 
                     case 1:
                         Console.Write("  Dato a agregar: ");
                         string? input = Console.ReadLine();
@@ -47,36 +41,36 @@ namespace Workshop5_LinkedLists
                         Console.WriteLine($"  ✔ '{input.Trim()}' agregado en orden ascendente.");
                         break;
 
-                    // ── 2. Mostrar hacia adelante ─────────────────────
+                    // ── 2. Mostrar hacia adelante 
                     case 2:
                         Console.WriteLine("  ► Lista (adelante):");
                         list.PrintForward();
                         break;
 
-                    // ── 3. Mostrar hacia atrás ────────────────────────
+                    // ── 3. Mostrar hacia atrás
                     case 3:
                         Console.WriteLine("  ◄ Lista (atrás):");
                         list.PrintBackward();
                         break;
 
-                    // ── 4. Ordenar descendentemente ───────────────────
+                    // ── 4. Ordenar descendentemente 
                     case 4:
                         list.SortDescending();
                         Console.WriteLine("  Lista reordenada de mayor a menor:");
                         list.PrintForward();
                         break;
 
-                    // ── 5. Mostrar moda(s) ────────────────────────────
+                    // ── 5. Mostrar moda(s) 
                     case 5:
                         list.ShowMode();
                         break;
 
-                    // ── 6. Mostrar gráfico ────────────────────────────
+                    // ── 6. Mostrar gráfico 
                     case 6:
                         list.ShowGraphic();
                         break;
 
-                    // ── 7. Existe ─────────────────────────────────────
+                    // ── 7. Existe 
                     case 7:
                         Console.Write("  Dato a buscar: ");
                         string? search = Console.ReadLine();
@@ -87,7 +81,7 @@ namespace Workshop5_LinkedLists
                             : $"  ✘ '{search.Trim()}' NO existe en la lista.");
                         break;
 
-                    // ── 8. Eliminar una ocurrencia ────────────────────
+                    // ── 8. Eliminar una ocurrencia
                     case 8:
                         Console.Write("  Dato a eliminar (primera ocurrencia): ");
                         string? removeOne = Console.ReadLine();
@@ -95,7 +89,7 @@ namespace Workshop5_LinkedLists
                         list.RemoveOne(removeOne.Trim());
                         break;
 
-                    // ── 9. Eliminar todas las ocurrencias ─────────────
+                    // ── 9. Eliminar todas las ocurrencias 
                     case 9:
                         Console.Write("  Dato a eliminar (todas las ocurrencias): ");
                         string? removeAll = Console.ReadLine();
@@ -103,7 +97,7 @@ namespace Workshop5_LinkedLists
                         list.RemoveAll(removeAll.Trim());
                         break;
 
-                    // ── 0. Salir ──────────────────────────────────────
+                    // ── 0. Salir 
                     case 0:
                         Console.WriteLine("  ¡Hasta luego!");
                         break;

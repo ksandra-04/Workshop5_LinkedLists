@@ -6,9 +6,9 @@ namespace Workshop5_LinkedLists
     
     public class DoublyLinkedList<T> where T : IComparable<T>
     {
-        // ── Internal state ────────────────────────────────────────────
-        private DoubleNode<T>? head;   // First node
-        private DoubleNode<T>? tail;   // Last node
+        
+        private DoubleNode<T>? head;   
+        private DoubleNode<T>? tail;   
 
         public DoublyLinkedList()
         {
@@ -16,7 +16,7 @@ namespace Workshop5_LinkedLists
             tail = null;
         }
 
-        /// <summary>Returns true when the list has no elements.</summary>
+      
         public bool IsEmpty() => head == null;
 
        
@@ -26,33 +26,33 @@ namespace Workshop5_LinkedLists
         {
             DoubleNode<T> newNode = new DoubleNode<T>(data);
 
-            // ── Case A: list is empty 
+            //Case A: list is empty 
             if (head == null)
             {
                 head = tail = newNode;
                 return;
             }
 
-            // ── Find the first node strictly GREATER than the new data ─
+            // Find the first node strictly GREATER than the new data
             DoubleNode<T>? current = head;
             while (current != null && current.Data.CompareTo(data) <= 0)
                 current = current.Next;
 
-            // ── Case B: new data is the largest → insert at the end ───
+            // Case B: new data is the largest → insert at the end
             if (current == null)
             {
                 tail!.Next = newNode;
                 newNode.Prev = tail;
                 tail = newNode;
             }
-            // ── Case C: new data is the smallest → insert at the head ─
+            // Case C: new data is the smallest → insert at the head 
             else if (current.Prev == null)
             {
                 newNode.Next = head;
                 head!.Prev = newNode;
                 head = newNode;
             }
-            // ── Case D: insert between current.Prev and current ───────
+            // Case D: insert between current.Prev and current 
             else
             {
                 newNode.Prev = current.Prev;
@@ -64,8 +64,7 @@ namespace Workshop5_LinkedLists
 
         // ══════════════════════════════════════════════════════════════
         // 2.head → tail
-        // ══════════════════════════════════════════════════════════════
-        /// <summary>Prints the list from the first element to the last.</summary>
+        
         public void PrintForward()
         {
             if (IsEmpty()) { Console.WriteLine("  [Lista vacía]"); return; }
@@ -80,10 +79,9 @@ namespace Workshop5_LinkedLists
             }
         }
 
-        // ══════════════════════════════════════════════════════════════
+   
         // 3.tail → head
-        // ══════════════════════════════════════════════════════════════
-        /// <summary>Prints the list from the last element to the first.</summary>
+     
         public void PrintBackward()
         {
             if (IsEmpty()) { Console.WriteLine("  [Lista vacía]"); return; }
@@ -98,14 +96,8 @@ namespace Workshop5_LinkedLists
             }
         }
 
-        // ══════════════════════════════════════════════════════════════
         // 4.reverse in-place
-        // ══════════════════════════════════════════════════════════════
-        /// <summary>
-        /// Reverses the list so it goes from largest to smallest.
-        /// Swaps every node's Next and Prev pointers, then swaps head ↔ tail.
-        /// O(n).
-        /// </summary>
+        
         public void SortDescending()
         {
             if (IsEmpty()) { Console.WriteLine("  [Lista vacía]"); return; }
@@ -119,22 +111,17 @@ namespace Workshop5_LinkedLists
                 temp = current.Prev;
                 current.Prev = current.Next;
                 current.Next = temp;
-                current = current.Prev;   // advance (was .Next before swap)
+                current = current.Prev;  
             }
 
-            // The old head is now the tail, and vice-versa
             temp = head;
             head = tail;
             tail = temp;
         }
 
-        // ══════════════════════════════════════════════════════════════
+  
         // 5.
-        // ══════════════════════════════════════════════════════════════
-        /// <summary>
-        /// Calculates and prints the mode(s) – the most-frequent value(s).
-        /// If several values share the same max frequency, all are printed.
-        /// </summary>
+         
         public void ShowMode()
         {
             if (IsEmpty()) { Console.WriteLine("  [Lista vacía]"); return; }
@@ -161,13 +148,9 @@ namespace Workshop5_LinkedLists
             }
         }
 
-        // ══════════════════════════════════════════════════════════════
+       
         // 6.asterisk bar chart
-        // ══════════════════════════════════════════════════════════════
-        /// <summary>
-        /// Prints a horizontal bar chart where each bar length equals
-        /// the number of times that element appears in the list.
-        /// </summary>
+        
         public void ShowGraphic()
         {
             if (IsEmpty()) { Console.WriteLine("  [Lista vacía]"); return; }
@@ -179,19 +162,14 @@ namespace Workshop5_LinkedLists
             foreach (var kv in freq)
             {
                 string bar = new string('*', kv.Value);
-                // Left-align the key in a 12-char column for neat formatting
+               
                 Console.WriteLine($"  {kv.Key,-12} {bar}  ({kv.Value})");
             }
             Console.WriteLine("  " + new string('─', 35));
         }
 
-        // ══════════════════════════════════════════════════════════════
         // 7. 
-        // ══════════════════════════════════════════════════════════════
-        /// <summary>
-        /// Returns true if <paramref name="data"/> appears at least once in the list.
-        /// Sequential search, O(n).
-        /// </summary>
+     
         public bool Exists(T data)
         {
             DoubleNode<T>? current = head;
@@ -203,13 +181,9 @@ namespace Workshop5_LinkedLists
             return false;
         }
 
-        // ══════════════════════════════════════════════════════════════
+      
         // 8. removes the first match
-        // ══════════════════════════════════════════════════════════════
-        /// <summary>
-        /// Finds and removes the FIRST node that contains <paramref name="data"/>.
-        /// O(n).
-        /// </summary>
+         
         public void RemoveOne(T data)
         {
             DoubleNode<T>? current = head;
@@ -226,14 +200,8 @@ namespace Workshop5_LinkedLists
             Console.WriteLine($"  ✘ '{data}' no se encontró en la lista.");
         }
 
-        // ══════════════════════════════════════════════════════════════
         // 9. Delete
-        // ══════════════════════════════════════════════════════════════
-        /// <summary>
-        /// Removes EVERY node that contains <paramref name="data"/>.
-        /// Saves the next pointer before unlinking so the traversal continues safely.
-        /// O(n).
-        /// </summary>
+    
         public void RemoveAll(T data)
         {
             int count = 0;
@@ -241,7 +209,7 @@ namespace Workshop5_LinkedLists
 
             while (current != null)
             {
-                DoubleNode<T>? next = current.Next;   // save before possible removal
+                DoubleNode<T>? next = current.Next;   
                 if (current.Data!.Equals(data))
                 {
                     Unlink(current);
@@ -256,14 +224,9 @@ namespace Workshop5_LinkedLists
                 Console.WriteLine($"  ✘ '{data}' no se encontró en la lista.");
         }
 
-        // ══════════════════════════════════════════════════════════════
+      
         // PRIVATE HELPERS
-        // ══════════════════════════════════════════════════════════════
-
-        /// <summary>
-        /// Detaches <paramref name="node"/> from the list by updating its
-        /// neighbours' pointers and adjusting head/tail if needed.
-        /// </summary>
+        
         private void Unlink(DoubleNode<T> node)
         {
             // Patch the previous node (or update head)
@@ -279,11 +242,7 @@ namespace Workshop5_LinkedLists
                 tail = node.Prev;
         }
 
-        /// <summary>
-        /// Traverses the list once and returns a dictionary mapping
-        /// each distinct value to how many times it appears.
-        /// Order of keys reflects the current list order.
-        /// </summary>
+        
         private Dictionary<T, int> GetFrequencies()
         {
             var freq = new Dictionary<T, int>();
